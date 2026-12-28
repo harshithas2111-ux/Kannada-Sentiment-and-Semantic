@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Kannada AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css', v='3') }}">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="logo">
+                ಕ
+            </div>
+
+            <div>
+                <h1>Kannada AI</h1>
+                <span>Language Analysis</span>
+            </div>
+
+        </div>
+
+
+        <button id="newAnalysisBtn"
+                class="new-analysis">
+
+            <span>＋</span>
+
+            New Analysis
+
+        </button>
+
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-title">
+                HISTORY
+            </div>
+
+            <div id="historyList"
+                 class="history-list">
+
+                <div class="empty-history">
+                    No previous analyses
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <button id="clearHistoryBtn"
+                    class="clear-history">
+
+                Clear History
+
+            </button>
+
+            <div class="system-status">
+
+                <span></span>
+
+                AI System Online
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN AREA
+    ========================================== -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>Kannada AI Assistant</h2>
+
+                <p>
+                    Sentiment & Semantic Analysis
+                </p>
+
+            </div>
+
+
+            <div class="language-pill">
+
+                ಕನ್ನಡ
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================
+             CHAT / ANALYSIS AREA
+        ====================================== -->
+
+        <section id="chatArea"
+                 class="chat-area">
+
+
+            <!-- WELCOME SCREEN -->
+
+            <div id="welcome"
+                 class="welcome">
+
+                <div class="welcome-icon">
+                    ಕ
+                </div>
+
+                <h3>
+                    ನಮಸ್ಕಾರ! 👋
+                </h3>
+
+                <p>
+                    ನಿಮ್ಮ ಕನ್ನಡ ಪಠ್ಯವನ್ನು ವಿಶ್ಲೇಷಿಸಲು ನಾನು ಸಿದ್ಧ.
+                </p>
+
+                <span>
+                    Kannada AI Sentiment & Semantic Analysis
+                </span>
+
+
+                <div class="examples">
+
+                    <button class="example-btn"
+                            data-text="ಈ ಉತ್ಪನ್ನ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ">
+
+                        ಈ ಉತ್ಪನ್ನ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ
+
+                    </button>
+
+
+                    <button class="example-btn"
+                            data-text="ಈ ಉತ್ಪನ್ನದ ಗುಣಮಟ್ಟ ತುಂಬಾ ಉತ್ತಮವಾಗಿದೆ">
+
+                        ಈ ಉತ್ಪನ್ನದ ಗುಣಮಟ್ಟ ತುಂಬಾ ಉತ್ತಮವಾಗಿದೆ
+
+                    </button>
+
+
+                    <button class="example-btn"
+                            data-text="ಈ ಉತ್ಪನ್ನ ತುಂಬಾ ಕೆಟ್ಟದಾಗಿದೆ">
+
+                        ಈ ಉತ್ಪನ್ನ ತುಂಬಾ ಕೆಟ್ಟದಾಗಿದೆ
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESULTS ARE INSERTED HERE -->
+
+            <div id="messages"></div>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             INPUT AREA
+        ====================================== -->
+
+        <section class="input-wrapper">
+
+            <div class="input-box">
+
+
+                <textarea
+                    id="textInput"
+                    maxlength="1000"
+                    placeholder="ನಿಮ್ಮ ಕನ್ನಡ ಪಠ್ಯವನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..."></textarea>
+
+
+                <div class="input-controls">
+
+                    <span id="charCount">
+                        0 / 1000
+                    </span>
+
+
+                    <button id="analyzeBtn"
+                            class="send-btn">
+
+                        <span>
+                            ವಿಶ್ಲೇಷಿಸಿ
+                        </span>
+
+                        <b>↑</b>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <p class="input-note">
+
+                Kannada AI analyzes sentiment, confidence,
+                semantic aspects and model agreement.
+
+            </p>
+
+
+            <div id="loading"
+                 class="loading hidden">
+
+                <div class="spinner"></div>
+
+                ಕನ್ನಡ ಪಠ್ಯವನ್ನು ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ...
+
+            </div>
+
+
+            <div id="errorMessage"
+                 class="error hidden"></div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js', v='3') }}">
+</script>
+
+</body>
+
+</html>
