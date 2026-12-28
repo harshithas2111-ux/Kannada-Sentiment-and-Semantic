@@ -8,11 +8,20 @@ __pycache__/
 # Secrets
 .env
 
-# Large Transformer model
+# Large Transformer models
 models/kannada_transformer/
+models/muril_flask_model/
 
 # Training checkpoints
 checkpoints/
+
+# Local database
+data/chat_history.db
+
+# Temporary test files
+test_gemini.py
+test_muril.py
+test_muril_module.py
 
 # Temporary files
 *.log

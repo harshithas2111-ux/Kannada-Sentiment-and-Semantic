@@ -1,11 +1,14 @@
+
 from modules.sentiment import analyze_sentiment
 from modules.improved_ml_sentiment import ImprovedMLSentimentAnalyzer
+from modules.muril_sentiment import MuRILSentimentAnalyzer
 
 
 class CombinedSentimentAnalyzer:
 
     def __init__(self, dataset_path=None):
 
+        # Existing TF-IDF model
         self.ml_analyzer = ImprovedMLSentimentAnalyzer()
 
         self.ml_analyzer.load_model(
@@ -13,73 +16,55 @@ class CombinedSentimentAnalyzer:
             "models/improved_tfidf_vectorizer.pkl"
         )
 
+        # Fine-tuned MuRIL model
+        self.muril_analyzer = MuRILSentimentAnalyzer(
+            "models/muril_flask_model"
+        )
+
     def predict(self, text):
 
-        # ==========================================
         # RULE-BASED ANALYSIS
-        # ==========================================
-
         rule_result = analyze_sentiment(text)
 
         rule_sentiment = rule_result["sentiment"]
         rule_confidence = rule_result["confidence"]
 
-        # ==========================================
-        # IMPROVED ML ANALYSIS
-        # ==========================================
-
+        # TF-IDF MODEL
         ml_prediction, ml_confidence = (
             self.ml_analyzer.predict(text)
         )
 
-        # ==========================================
-        # COMBINATION LOGIC
-        # ==========================================
+        # MuRIL MODEL
+        muril_prediction, muril_confidence = (
+            self.muril_analyzer.predict(text)
+        )
 
-        # CASE 1:
-        # Both models agree
-        if rule_sentiment == ml_prediction:
+        # FINAL SENTIMENT DECISION
 
-            final_sentiment = rule_sentiment
+        if rule_sentiment == "Neutral":
 
-            reason = (
-                "Rule-Based and ML models agree."
-            )
+            final_sentiment = "Neutral"
+            reason = "No clear sentiment detected by the rule-based model."
 
-        # CASE 2:
-        # Rule-Based model has very high confidence
         elif rule_confidence >= 0.90:
 
             final_sentiment = rule_sentiment
+            reason = "Rule-Based model has high confidence."
 
-            reason = (
-                "Rule-Based model has high confidence."
-            )
+        elif muril_confidence >= 0.60:
 
-        # CASE 3:
-        # ML model has reasonably strong confidence
+            final_sentiment = muril_prediction
+            reason = "MuRIL model provides the primary sentiment prediction."
+
         elif ml_confidence >= 0.60:
 
             final_sentiment = ml_prediction
+            reason = "TF-IDF model provides the prediction because MuRIL confidence is low."
 
-            reason = (
-                "ML model has stronger confidence than the "
-                "Rule-Based model."
-            )
-
-        # CASE 4:
-        # Neither model is sufficiently confident
         else:
 
             final_sentiment = "uncertain"
-
-            reason = (
-                "Both models have low confidence."
-            )
-
-        # ==========================================
-        # RETURN RESULT
-        # ==========================================
+            reason = "All models have insufficient confidence."
 
         return {
 
@@ -89,7 +74,9 @@ class CombinedSentimentAnalyzer:
             "ml_prediction": ml_prediction,
             "ml_confidence": ml_confidence,
 
-            "final_sentiment": final_sentiment,
+            "muril_prediction": muril_prediction,
+            "muril_confidence": muril_confidence,
 
+            "final_sentiment": final_sentiment,
             "reason": reason
         }

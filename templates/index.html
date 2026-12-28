@@ -1,69 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="kn">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Kannada AI</title>
+    <title>ಕನ್ನಡ ಸಹಾಯಕ</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css', v='3') }}">
+          href="{{ url_for('static', filename='style.css', v='4') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
 
 </head>
 
-
 <body>
 
-<div class="app">
+<div class="app-container">
 
-
-    <!-- =========================================
-         SIDEBAR
-    ========================================== -->
+    <!-- SIDEBAR -->
 
     <aside class="sidebar">
 
-        <div class="sidebar-brand">
+        <div class="brand">
 
-            <div class="logo">
-                ಕ
-            </div>
+            <div class="brand-icon">ಕ</div>
 
             <div>
-                <h1>Kannada AI</h1>
-                <span>Language Analysis</span>
+                <h1>ಕನ್ನಡ ಸಹಾಯಕ</h1>
+                <span>ನಿಮ್ಮ ಕನ್ನಡ AI ಸಹಾಯಕ</span>
             </div>
 
         </div>
 
 
-        <button id="newAnalysisBtn"
-                class="new-analysis">
+        <button id="newAnalysisBtn" class="new-chat-btn">
 
             <span>＋</span>
-
-            New Analysis
+            ಹೊಸ ಸಂಭಾಷಣೆ
 
         </button>
 
 
-        <div class="sidebar-section">
+        <div class="history-heading">
 
-            <div class="sidebar-title">
-                HISTORY
-            </div>
+            <span>ಹಿಂದಿನ ಸಂಭಾಷಣೆಗಳು</span>
 
-            <div id="historyList"
-                 class="history-list">
+        </div>
 
-                <div class="empty-history">
-                    No previous analyses
-                </div>
 
+        <div id="historyList" class="historyList">
+
+            <div class="empty-history">
+                ಯಾವುದೇ ಹಿಂದಿನ ಸಂಭಾಷಣೆಗಳಿಲ್ಲ
             </div>
 
         </div>
@@ -71,131 +68,161 @@
 
         <div class="sidebar-bottom">
 
-            <button id="clearHistoryBtn"
-                    class="clear-history">
-
-                Clear History
-
+            <button id="clearHistoryBtn" class="clear-history-btn">
+                ಎಲ್ಲಾ ಸಂಭಾಷಣೆಗಳನ್ನು ಅಳಿಸಿ
             </button>
-
-            <div class="system-status">
-
-                <span></span>
-
-                AI System Online
-
-            </div>
 
         </div>
 
     </aside>
 
 
+    <!-- MAIN CONTENT -->
 
-    <!-- =========================================
-         MAIN AREA
-    ========================================== -->
-
-    <main class="main">
+    <main class="main-content">
 
 
-        <!-- TOP BAR -->
+        <!-- HEADER -->
 
-        <header class="topbar">
+        <header class="top-bar">
 
-            <div>
+            <div class="header-info">
 
-                <h2>Kannada AI Assistant</h2>
+                <div class="mobile-brand-icon">ಕ</div>
 
-                <p>
-                    Sentiment & Semantic Analysis
-                </p>
+                <div>
+                    <h2>ಕನ್ನಡ ಸಹಾಯಕ</h2>
+
+                    <p>
+                        ನಿಮ್ಮ ಪ್ರಶ್ನೆಗಳಿಗೆ ಕನ್ನಡದಲ್ಲಿಯೇ ಉತ್ತರಗಳು
+                    </p>
+                </div>
 
             </div>
 
 
-            <div class="language-pill">
-
+            <div class="language-badge">
                 ಕನ್ನಡ
-
             </div>
 
         </header>
 
 
+        <!-- CHAT AREA -->
 
-        <!-- =====================================
-             CHAT / ANALYSIS AREA
-        ====================================== -->
-
-        <section id="chatArea"
-                 class="chat-area">
+        <section class="chat-area" id="chatArea">
 
 
             <!-- WELCOME SCREEN -->
 
-            <div id="welcome"
-                 class="welcome">
+            <div id="welcome" class="welcome">
 
                 <div class="welcome-icon">
                     ಕ
                 </div>
 
-                <h3>
-                    ನಮಸ್ಕಾರ! 👋
-                </h3>
+                <h2>ನಮಸ್ಕಾರ! 👋</h2>
+
+                <h3>ನಾನು ಕನ್ನಡ ಸಹಾಯಕ.</h3>
 
                 <p>
-                    ನಿಮ್ಮ ಕನ್ನಡ ಪಠ್ಯವನ್ನು ವಿಶ್ಲೇಷಿಸಲು ನಾನು ಸಿದ್ಧ.
+                    ನಿಮಗೆ ಏನು ಸಹಾಯ ಬೇಕು?
+                    ನಿಮ್ಮ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಿ.
+                    ನಾನು ಕನ್ನಡದಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೇನೆ.
                 </p>
 
-                <span>
-                    Kannada AI Sentiment & Semantic Analysis
-                </span>
 
+                <!-- EXAMPLE PROMPTS -->
 
                 <div class="examples">
 
-                    <button class="example-btn"
-                            data-text="ಈ ಉತ್ಪನ್ನ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ">
 
-                        ಈ ಉತ್ಪನ್ನ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ
+                    <button class="example-btn"
+                            data-text="ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ ಯಾವುದು?">
+
+                        <span class="example-icon">📍</span>
+
+                        <span>
+                            ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ ಯಾವುದು?
+                        </span>
 
                     </button>
 
 
                     <button class="example-btn"
-                            data-text="ಈ ಉತ್ಪನ್ನದ ಗುಣಮಟ್ಟ ತುಂಬಾ ಉತ್ತಮವಾಗಿದೆ">
+                            data-text="Python andre enu? Simple aagi explain madi.">
 
-                        ಈ ಉತ್ಪನ್ನದ ಗುಣಮಟ್ಟ ತುಂಬಾ ಉತ್ತಮವಾಗಿದೆ
+                        <span class="example-icon">💻</span>
+
+                        <span>
+                            ಪೈಥಾನ್ ಬಗ್ಗೆ ವಿವರಿಸಿ
+                        </span>
 
                     </button>
 
 
                     <button class="example-btn"
-                            data-text="ಈ ಉತ್ಪನ್ನ ತುಂಬಾ ಕೆಟ್ಟದಾಗಿದೆ">
+                            data-text="ಮಕ್ಕಳಿಗಾಗಿ ಒಂದು ಚಿಕ್ಕ ನೀತಿ ಕಥೆ ಬರೆಯಿರಿ.">
 
-                        ಈ ಉತ್ಪನ್ನ ತುಂಬಾ ಕೆಟ್ಟದಾಗಿದೆ
+                        <span class="example-icon">📖</span>
+
+                        <span>
+                            ಒಂದು ಚಿಕ್ಕ ಕಥೆ ಬರೆಯಿರಿ
+                        </span>
 
                     </button>
+
+
+                    <button class="example-btn"
+                            data-text="ನನಗೆ ದಿನನಿತ್ಯದ ಓದಿಗಾಗಿ ಒಂದು ಸಮಯಪಟ್ಟಿ ತಯಾರಿಸಿ.">
+
+                        <span class="example-icon">📚</span>
+
+                        <span>
+                            ಓದಿನ ಸಮಯಪಟ್ಟಿ ತಯಾರಿಸಿ
+                        </span>
+
+                    </button>
+
+
+                    <button class="example-btn"
+                            data-text="ಕಾಲೇಜಿನ ಪ್ರಾಂಶುಪಾಲರಿಗೆ ರಜೆ ಕೋರಿ ಒಂದು ಇಮೇಲ್ ಬರೆಯಿರಿ.">
+
+                        <span class="example-icon">✉️</span>
+
+                        <span>
+                            ಇಮೇಲ್ ಬರೆಯಲು ಸಹಾಯ ಮಾಡಿ
+                        </span>
+
+                    </button>
+
+
+                    <button class="example-btn"
+                            data-text="ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಎಂದರೇನು? ಉದಾಹರಣೆಯೊಂದಿಗೆ ವಿವರಿಸಿ.">
+
+                        <span class="example-icon">🤖</span>
+
+                        <span>
+                            ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಎಂದರೇನು?
+                        </span>
+
+                    </button>
+
 
                 </div>
 
             </div>
 
 
-            <!-- RESULTS ARE INSERTED HERE -->
+            <!-- CHAT MESSAGES -->
 
-            <div id="messages"></div>
+            <div id="messages" class="messages"></div>
 
 
         </section>
 
 
-
-        <!-- =====================================
-             INPUT AREA
-        ====================================== -->
+        <!-- INPUT AREA -->
 
         <section class="input-wrapper">
 
@@ -205,7 +232,10 @@
                 <textarea
                     id="textInput"
                     maxlength="1000"
-                    placeholder="ನಿಮ್ಮ ಕನ್ನಡ ಪಠ್ಯವನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..."></textarea>
+                    rows="2"
+                    placeholder="ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ..."
+                    aria-label="ನಿಮ್ಮ ಸಂದೇಶ"
+                ></textarea>
 
 
                 <div class="input-controls">
@@ -215,12 +245,13 @@
                     </span>
 
 
-                    <button id="analyzeBtn"
-                            class="send-btn">
+                    <button
+                        id="analyzeBtn"
+                        class="send-btn"
+                        type="button"
+                    >
 
-                        <span>
-                            ವಿಶ್ಲೇಷಿಸಿ
-                        </span>
+                        <span>ಕಳುಹಿಸಿ</span>
 
                         <b>↑</b>
 
@@ -232,27 +263,40 @@
 
 
             <p class="input-note">
-
-                Kannada AI analyzes sentiment, confidence,
-                semantic aspects and model agreement.
-
+                ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್ ಅಥವಾ Kanglish ನಲ್ಲಿ ಪ್ರಶ್ನೆ ಕೇಳಬಹುದು.
             </p>
 
 
-            <div id="loading"
-                 class="loading hidden">
+            <!-- LOADING -->
+
+            <div id="loading" class="loading hidden">
 
                 <div class="spinner"></div>
 
-                ಕನ್ನಡ ಪಠ್ಯವನ್ನು ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ...
+                ಉತ್ತರ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...
 
             </div>
 
 
+            <!-- ERROR -->
+
             <div id="errorMessage"
-                 class="error hidden"></div>
+                 class="error hidden"
+                 role="alert">
+
+            </div>
+
 
         </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="app-footer">
+
+            ಕನ್ನಡ ಸಹಾಯಕ · ನಿಮ್ಮ ಡಿಜಿಟಲ್ ಕನ್ನಡ ಸ್ನೇಹಿತ
+
+        </footer>
 
 
     </main>
@@ -260,9 +304,19 @@
 </div>
 
 
-<script src="{{ url_for('static', filename='script.js', v='3') }}">
-</script>
+<!-- MARKDOWN SUPPORT -->
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<!-- HTML SANITIZATION -->
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+
+<!-- CHATBOT JAVASCRIPT -->
+
+<script src="{{ url_for('static', filename='script.js', v='4') }}"></script>
+
 
 </body>
-
 </html>
